@@ -1,0 +1,157 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   EnergyIQ — Global Stylesheet  (index.css)
+   Dissertation: The Impact of Novel Time-Series Feature Engineering on the
+   Prediction of Localized Energy Consumption (Residential or Small Business)
+   Author : Kavindu Dilshan Jayasinghe Liyanage | 250183812 | COM7040M
+   ═══════════════════════════════════════════════════════════════════════════
+
+   This file is imported once in main.jsx and applies to the whole app.
+   Component-level styles live in the MUI sx prop inside each .jsx file.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Color scheme & reset ────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #F5F7FB;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C7CFDE;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A9B4C9;
+}
+
+/* ── Accessible keyboard focus ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #19B7B0;
+  outline-offset: 2px;
+}
+
+/* ── Monospace utility class ─────────────────────────────────────────────── */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Sidebar signal animation ────────────────────────────────────────────── */
+@keyframes trace-pulse {
+  0%   { stroke-dashoffset: 240; opacity: 0.35; }
+  50%  { opacity: 0.95; }
+  100% { stroke-dashoffset: 0; opacity: 0.35; }
+}
+
+.signal-trace path {
+  stroke-dasharray: 240;
+  animation: trace-pulse 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-trace path {
+    animation: none;
+  }
+}
+
+/* ── Navigation item hover/active transition ─────────────────────────────── */
+.nav-item {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* ── Tab panel fade-up entrance ──────────────────────────────────────────── */
+.tab-panel-enter {
+  animation: fade-up 0.28s ease;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel-enter {
+    animation: none;
+  }
+}
+
+/* ── Metric improvement badge ────────────────────────────────────────────── */
+.metric-badge-positive {
+  color: #0B7A4F;
+  background: #E6F4EE;
+  border: 1px solid #A7D9C0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.metric-badge-negative {
+  color: #B71C1C;
+  background: #FDEAEA;
+  border: 1px solid #F5A3A3;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Prediction chart panel ──────────────────────────────────────────────── */
+.chart-panel {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── Reference list items ────────────────────────────────────────────────── */
+.reference-item {
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  border-left: 3px solid #E3E8F0;
+  transition: border-color 0.18s ease;
+  line-height: 1.65;
+}
+
+.reference-item:hover {
+  border-left-color: #F5A623;
+}
+
+/* ── Feature badge chips ─────────────────────────────────────────────────── */
+.feature-chip {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.72rem !important;
+}
+
+/* ── SHAP bar chart labels ───────────────────────────────────────────────── */
+.shap-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+/* ── Residual zero-line ──────────────────────────────────────────────────── */
+.residual-zero {
+  stroke: #64748B;
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5;
+}
